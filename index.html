@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>yzet_ai Assistant</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#eef1f4;font-family:Arial,"Noto Sans",sans-serif;color:#202124}
+body{touch-action:none;overscroll-behavior:none}
+button,input{font:inherit}
+button{cursor:pointer}
+#root{position:fixed;left:50%;top:0;transform:translateX(-50%);width:720px;height:1600px;max-width:none;background:#f8fafb;overflow:hidden}
+#splash{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:99}
+#splash img{width:100%;height:100%;object-fit:contain}
+.app{position:absolute;inset:0;background:#f8fafb}
+.header{height:150px;background:#f8fafb;border-bottom:1px solid #dce1e5;display:flex;align-items:flex-start;padding:29px 18px 0;position:relative}
+.brand{font-weight:700;font-size:30px;line-height:1.08;letter-spacing:-.6px}.brand small{display:inline-block;font-size:18px;background:#e5e8ed;border-radius:10px;padding:2px 8px;margin-left:12px;vertical-align:top;font-weight:700}.brand2{display:block;font-size:28px}
+.chev{position:absolute;left:195px;top:31px;border:0;background:none;font-size:36px;line-height:1}
+.hamb{position:absolute;right:72px;top:31px;border:0;background:none;font-size:35px;line-height:1}
+.more{position:absolute;right:20px;top:29px;border:0;background:none;font-size:37px;line-height:1}
+.newchat{height:76px;border-bottom:1px solid #dce1e5;display:flex;align-items:center;padding:0 19px;font-size:25px;background:#f8fafb}
+.newchat span{font-size:33px;margin-right:12px}
+.content{position:absolute;left:0;right:0;top:226px;bottom:100px;overflow:hidden}
+.greeting{position:absolute;top:450px;width:100%;text-align:center}.wave{font-size:39px;margin-bottom:10px}.hi{font-size:39px;font-weight:700}.sub{font-size:22px;margin-top:8px}
+.tools{position:absolute;left:20px;bottom:22px;width:475px;background:#fff;border:1px solid #e0e4e8;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.12);padding:10px 0;z-index:4}
+.tool{height:61px;display:flex;align-items:center;padding:0 18px;font-size:23px;background:#fff;border:0;width:100%;text-align:left}.tool svg{width:30px;height:30px;margin-right:17px;stroke:#202124;fill:none;stroke-width:2}
+.composer{position:absolute;left:14px;right:14px;bottom:10px;height:72px;display:flex;gap:10px;z-index:6}.plus{width:74px;border:0;border-radius:14px;background:#2f73d9;color:#fff;font-size:44px;line-height:1}.inputbox{flex:1;border:2px solid #c7cbd0;border-radius:20px;background:#fff;display:flex;align-items:center;padding:0 12px 0 18px}.inputbox input{min-width:0;flex:1;border:0;outline:0;font-size:21px;background:transparent;color:#222}.mic,.send{border:0;background:transparent;width:45px;font-size:28px}.send{font-size:35px;transform:rotate(-0deg)}
+.page{position:absolute;inset:0;background:#f8fafb;z-index:10;display:none}.page.active{display:block}.pageHeader{height:76px;border-bottom:1px solid #dce1e5;display:flex;align-items:center;padding:0 20px;font-size:25px;font-weight:700}.back{border:0;background:none;font-size:34px;margin-right:17px}.list{padding:20px}.row{height:72px;background:#fff;border:1px solid #e0e4e8;display:flex;align-items:center;padding:0 20px;font-size:20px}.row:first-child{border-radius:16px 16px 0 0}.row:last-child{border-radius:0 0 16px 16px}.row+.row{border-top:0}.row svg{width:24px;height:24px;margin-right:17px;stroke:#202124;fill:none;stroke-width:2}.row .right{margin-left:auto;color:#555}.logout{margin:18px 0;background:#fff;border:1px solid #e0e4e8;border-radius:15px;height:62px;display:flex;align-items:center;padding:0 20px;color:#c94b43;font-weight:700}
+.drawer{position:absolute;inset:0;background:#f8fafb;z-index:20;display:none}.drawer.open{display:block}.drawerHead{height:91px;display:flex;align-items:flex-start;padding:29px 18px 0;border-bottom:1px solid #dce1e5}.drawerHead .x{margin-left:auto;border:0;background:none;font-size:34px}.drawerItems{padding:20px}.drawerItem{height:67px;display:flex;align-items:center;font-size:21px;border:0;background:none;width:100%;text-align:left}.drawerItem svg{width:26px;height:26px;margin-right:20px;stroke:#202124;fill:none;stroke-width:2}.sep{height:1px;background:#dce1e5;margin:8px 0}.themeToggle{position:absolute;bottom:30px;left:22px;width:265px;height:64px;border:1px solid #d7dce1;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:space-around;font-size:25px}.switch{width:58px;height:32px;border-radius:20px;background:#dfe3e7;position:relative}.switch i{position:absolute;width:27px;height:27px;background:#fff;border-radius:50%;top:2.5px;left:3px;box-shadow:0 1px 3px #aaa}.switch.dark i{left:28px}
+.chatArea{position:absolute;left:0;right:0;top:76px;bottom:95px;overflow:auto;padding:25px 18px}.bubble{max-width:58%;padding:15px 18px;border-radius:18px;margin:12px 0;font-size:19px;line-height:1.3}.user{margin-left:auto;background:#3477d9;color:#fff}.ai{background:#fff;border:1px solid #e1e5e9}.actions{font-size:18px;color:#777;margin-left:auto;width:max-content}.chatComposer{position:absolute;left:14px;right:14px;bottom:10px}
+.about{text-align:center;padding-top:230px}.about img{width:110px;height:110px;object-fit:contain}.about h2{font-size:23px;margin:20px 0 8px}.about p{font-size:18px;color:#666;margin:7px}.about .copy{margin-top:70px}
+.themeList{padding:20px}.radioRow{height:75px;background:#fff;border:1px solid #e0e4e8;display:flex;align-items:center;padding:0 18px;font-size:19px}.radioRow:first-child{border-radius:15px 15px 0 0}.radioRow:last-child{border-radius:0 0 15px 15px}.radio{margin-left:auto;width:24px;height:24px;border:2px solid #b7bec6;border-radius:50%}.radio.on{border:7px solid #2f73d9}
+.voiceSection{padding:20px}.sectionTitle{font-weight:700;margin:10px 0}.card{background:#fff;border:1px solid #e0e4e8;border-radius:16px;overflow:hidden;margin-bottom:22px}.vrow{height:68px;display:flex;align-items:center;padding:0 18px;font-size:18px}.vrow+.vrow{border-top:1px solid #e4e7ea}.vright{margin-left:auto;color:#555}.toggle{width:47px;height:27px;background:#2f73d9;border-radius:18px;position:relative}.toggle:after{content:"";position:absolute;width:22px;height:22px;right:3px;top:2.5px;background:#fff;border-radius:50%}.range{height:5px;width:160px;background:#dfe3e8;border-radius:5px;margin:0 12px;position:relative}.range:before{content:"";position:absolute;left:0;top:0;width:55%;height:5px;background:#2f73d9;border-radius:5px}.range:after{content:"";position:absolute;left:52%;top:-7px;width:18px;height:18px;border-radius:50%;background:#2f73d9}
+.premium{position:absolute;inset:0;background:#f8fafb;z-index:30;display:none}.premium.active{display:block}.premiumBox{margin:140px 28px;background:#fff;border:1px solid #dfe4e8;border-radius:22px;padding:30px;text-align:center}.premiumBox h2{font-size:28px}.premiumBox p{font-size:18px;color:#555;line-height:1.5}.pay{margin-top:25px;width:100%;height:58px;border:0;border-radius:14px;background:#2f73d9;color:#fff;font-size:20px;font-weight:700}
+@media(max-width:719px){body{background:#f8fafb}#root{left:0;transform:none;width:100vw;height:100vh}.brand{font-size:21px}.brand2{font-size:20px}.brand small{font-size:13px}.chev{left:190px}.hamb{right:61px}.more{right:14px}.header{height:92px;padding-top:20px}.newchat{height:60px;font-size:18px}.content{top:152px;bottom:82px}.greeting{top:350px}.hi{font-size:29px}.sub{font-size:17px}.tools{left:18px;width:calc(100% - 36px);bottom:15px}.tool{font-size:18px;height:52px}.composer{height:62px}.inputbox input{font-size:17px}.plus{width:62px}.pageHeader{height:60px;font-size:20px}.drawerItem{font-size:18px}}
+</style>
+</head>
+<body>
+<div id="root">
+<div id="splash"><img src="yz-logo.png" alt="YZ logo"></div>
+<div class="app" id="home">
+  <header class="header"><div class="brand">yzet_ai <small>5G</small><span class="brand2">Assistant</span></div><button class="chev" onclick="noop()">⌄</button><button class="hamb" onclick="openDrawer()">☰</button><button class="more" onclick="noop()">⋮</button></header>
+  <button class="newchat" onclick="newChat()"><span>⊕</span>New Chat</button>
+  <main class="content">
+    <div class="greeting" id="greeting"><div class="wave">👋</div><div class="hi">Hi</div><div class="sub">How may I assist you?</div></div>
+    <div class="tools" id="tools">
+      <button class="tool" onclick="pickFiles()"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="12" rx="2"/><rect x="9" y="8" width="12" height="11" rx="2"/><circle cx="8" cy="9" r="1.2"/><path d="m10 15 2.5-3 2 2 2-2 3.5 4"/></svg>Photo &amp; Video from files</button>
+      <button class="tool" onclick="camera()"><svg viewBox="0 0 24 24"><path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Camera</button>
+      <button class="tool" onclick="toolMsg('Generate Image')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="16" height="16" rx="2"/><path d="m6 16 3-4 3 3 2-2 3 3M16 3v5M13.5 5.5h5"/></svg>Generate Image</button>
+      <button class="tool" onclick="toolMsg('Generate Video')"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3zM9 10v4l3-2z"/></svg>Generate Video</button>
+      <button class="tool" onclick="toolMsg('Web Access')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Web Access</button>
+      <button class="tool" onclick="pickDocument()"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg>Document Upload</button>
+    </div>
+  </main>
+  <div class="composer"><button class="plus" onclick="toggleTools()">+</button><div class="inputbox"><input id="msg" placeholder="Ask yzet.ai..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="mic" onclick="voiceInput()">♩</button><button class="send" onclick="sendMessage()">➤</button></div></div>
+</div>
+
+<div class="page" id="chatPage"><div class="pageHeader"><button class="back" onclick="goHome()">←</button>yzet_ai <small style="font-size:14px;margin-left:7px;background:#e5e8ed;padding:2px 6px;border-radius:7px">5G</small></div><div class="chatArea" id="chatArea"><div class="bubble ai">Hello! 👋<br>How can I assist you today?</div></div><div class="composer chatComposer"><button class="plus" onclick="goHome()">+</button><div class="inputbox"><input id="chatMsg" placeholder="Ask yzet.ai..." onkeydown="if(event.key==='Enter')sendChat()"><button class="mic">♩</button><button class="send" onclick="sendChat()">➤</button></div></div></div>
+
+<div class="page" id="settingsPage"><div class="pageHeader"><button class="back" onclick="goHome()">←</button>Settings</div><div class="list"><button class="row" onclick="showPage('voicePage')">🎙️ <span>Voice</span><span class="right">›</span></button><button class="row" onclick="showPage('themePage')">🎨 <span>Theme</span><span class="right">›</span></button><button class="row">▤ <span>Terms of Service</span><span class="right">›</span></button><button class="row">🔒 <span>Privacy Policy</span><span class="right">›</span></button><button class="row" onclick="showPage('aboutPage')">ⓘ <span>About</span><span class="right">›</span></button><button class="logout" onclick="goHome()">▣ &nbsp; Log Out</button></div></div>
+
+<div class="page" id="voicePage"><div class="pageHeader"><button class="back" onclick="showPage('settingsPage')">←</button>Voice</div><div class="voiceSection"><div class="sectionTitle">Voice Input</div><div class="card"><div class="vrow">Enable Voice Input <span class="vright"><span class="toggle"></span></span></div><div class="vrow">Language <span class="vright">English (US)　⌄</span></div></div><div class="sectionTitle">Voice Output</div><div class="card"><div class="vrow">Enable Voice Output <span class="vright"><span class="toggle"></span></span></div><div class="vrow">Voice <span class="vright">yzet.ai Voice　⌄</span></div><div class="vrow">Speed <span class="vright" style="display:flex;align-items:center"><span class="range"></span>1.0x</span></div></div></div></div>
+
+<div class="page" id="themePage"><div class="pageHeader"><button class="back" onclick="showPage('settingsPage')">←</button>Theme</div><div class="themeList"><div class="radioRow">Light <span class="radio on"></span></div><div class="radioRow">Dark <span class="radio"></span></div><div class="radioRow">System <span style="font-size:14px;color:#666;margin-left:-70px;margin-top:28px">Use system setting</span><span class="radio"></span></div></div></div>
+
+<div class="page" id="aboutPage"><div class="pageHeader"><button class="back" onclick="showPage('settingsPage')">←</button>About</div><div class="about"><img src="yz-logo.png" alt="YZ"><h2>yzet.ai Assistant</h2><p>Version 1.0.0</p><p>Your 5G AI Assistant</p><p class="copy">© 2025 yzet.ai. All rights reserved.</p></div></div>
+
+<div class="premium" id="premium"><div class="pageHeader"><button class="back" onclick="closePremium()">←</button>Upgrade Plan</div><div class="premiumBox"><h2>Premium</h2><p>Unlock advanced Yzet AI features.</p><button class="pay" onclick="startCheckout()">Continue to secure checkout</button></div></div>
+
+<div class="drawer" id="drawer"><div class="drawerHead"><div class="brand" style="font-size:22px">yzet.ai <small style="font-size:13px">5G</small><span class="brand2" style="font-size:20px">Assistant</span></div><button class="x" onclick="closeDrawer()">×</button></div><div class="drawerItems"><button class="drawerItem" onclick="newChat()">＋　New Chat</button><button class="drawerItem" onclick="toolMsg('Community')">♧　Community</button><button class="drawerItem" onclick="toolMsg('New Project')">□　New Project</button><button class="drawerItem" onclick="toolMsg('Search')">⌕　Search</button><button class="drawerItem" onclick="toolMsg('Chat History')">☑　Chat History</button><div class="sep"></div><button class="drawerItem" onclick="openPremium()">⇧　Upgrade Plan</button><button class="drawerItem" onclick="showPage('settingsPage');closeDrawer()">⚙　Settings</button></div><div class="themeToggle"><span>☼</span><span class="switch"><i></i></span><span>☾</span></div></div>
+<input type="file" id="filePicker" accept="image/*,video/*" multiple hidden><input type="file" id="docPicker" accept=".pdf,.doc,.docx,.txt,.xlsx,.xls,.ppt,.pptx" multiple hidden>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+setTimeout(()=>{$('splash').style.display='none'},2000);
+function toggleTools(){$('tools').style.display=$('tools').style.display==='none'?'block':'none'}
+function openDrawer(){$('drawer').classList.add('open')}
+function closeDrawer(){$('drawer').classList.remove('open')}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function goHome(){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));closeDrawer();$('premium').classList.remove('active')}
+function newChat(){closeDrawer();goHome();$('greeting').style.display='block';$('chatArea').innerHTML='<div class="bubble ai">Hello! 👋<br>How can I assist you today?</div>'}
+function toolMsg(name){alert(name+' bridge is ready.');closeDrawer()}
+function pickFiles(){$('filePicker').click()}
+function pickDocument(){$('docPicker').click()}
+function camera(){toolMsg('Camera')}
+function voiceInput(){if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){alert('Voice input is ready.')}else alert('Voice input requires browser speech support.')}
+function sendMessage(){const v=$('msg').value.trim();if(!v)return;$('msg').value='';$('greeting').style.display='none';showPage('chatPage');$('chatArea').insertAdjacentHTML('beforeend',`<div class="bubble user">${escapeHtml(v)}</div><div class="bubble ai">I received your message.<br>How can I help you next?</div><div class="actions">👍　👎　▣　•••</div>`);$('chatArea').scrollTop=$('chatArea').scrollHeight}
+function sendChat(){const v=$('chatMsg').value.trim();if(!v)return;$('chatMsg').value='';$('chatArea').insertAdjacentHTML('beforeend',`<div class="bubble user">${escapeHtml(v)}</div><div class="bubble ai">I received your message.<br>How can I help you next?</div><div class="actions">👍　👎　▣　•••</div>`);$('chatArea').scrollTop=$('chatArea').scrollHeight}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function openPremium(){closeDrawer();$('premium').classList.add('active')}
+function closePremium(){$('premium').classList.remove('active')}
+function startCheckout(){alert('Secure checkout bridge ready. Connect the production payment provider here.')}
+function noop(){}
+$('filePicker').onchange=e=>{if(e.target.files.length) alert(e.target.files.length+' file(s) selected.')};$('docPicker').onchange=e=>{if(e.target.files.length) alert(e.target.files.length+' document(s) selected.')};
+</script>
+</body></html>
